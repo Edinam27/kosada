@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Nora's Car Parts{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Admin Header -->
+    <div class="bg-gradient-to-r from-[#033246] to-[#287393] text-white rounded-xl overflow-hidden mb-8">
+        <div class="p-8">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Admin Dashboard</h1>
+            <p class="text-lg">Manage your inventory, categories, and more</p>
+        </div>
+    </div>
+    
+    <!-- Admin Navigation Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <a href="{{ url_for('admin_categories') }}" class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-[#033246]">Categories</h2>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#287393]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+            </div>
+            <p class="text-gray-600">Manage product categories</p>
+        </a>
+        
+        <a href="{{ url_for('admin_products') }}" class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-[#033246]">Products</h2>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#287393]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+            </div>
+            <p class="text-gray-600">Manage car parts and products</p>
+        </a>
+        
+        <a href="{{ url_for('admin_inventory') }}" class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-[#033246]">Inventory</h2>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#287393]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+            </div>
+            <p class="text-gray-600">Manage stock levels and inventory</p>
+        </a>
+        
+        <a href="{{ url_for('admin_car_models') }}" class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-[#033246]">Car Models</h2>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#287393]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+            </div>
+            <p class="text-gray-600">Manage compatible car models</p>
+        </a>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <h2 class="text-2xl font-bold text-[#033246] mb-6">Recent Activity</h2>
+        
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead>
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Item</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    <!-- Sample activity data - would be populated from backend -->
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-15 14:30</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Added</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">New Brake Pads (Toyota Corolla)</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Admin</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-15 11:15</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Updated</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Engine Oil Stock</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Admin</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-14 16:45</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Added</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">New Category: Performance Parts</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Admin</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-700 mb-2">Total Products</h3>
+            <p class="text-3xl font-bold text-[#033246]">{{ products_count }}</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-700 mb-2">Categories</h3>
+            <p class="text-3xl font-bold text-[#033246]">{{ categories_count }}</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-700 mb-2">Low Stock Items</h3>
+            <p class="text-3xl font-bold text-[#C23845]">{{ low_stock_count }}</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-700 mb-2">Car Models</h3>
+            <p class="text-3xl font-bold text-[#033246]">{{ car_models_count }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

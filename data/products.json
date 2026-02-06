@@ -1,0 +1,414 @@
+[
+  {
+    "id": 1,
+    "name": "Brake Pads - Standard",
+    "price": 150.0,
+    "description": "High-quality brake pads for optimal stopping power.",
+    "category": "Brakes",
+    "image": "brake_pads.jpg",
+    "in_stock": true,
+    "quantity": 45,
+    "brand": "Bosch",
+    "vehicle_compatibility": [
+      1,
+      2
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 2,
+    "name": "Engine Oil 5L - Synthetic",
+    "price": 220.0,
+    "description": "Premium synthetic engine oil for all vehicle types.",
+    "category": "Fluids",
+    "image": "engine_oil.jpg",
+    "in_stock": true,
+    "quantity": 28,
+    "brand": "Castrol",
+    "vehicle_compatibility": [
+      1,
+      3
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 3,
+    "name": "Air Filter - Performance",
+    "price": 80.0,
+    "description": "Performance air filter for better engine breathing.",
+    "category": "Filters",
+    "image": "air_filter.jpg",
+    "in_stock": true,
+    "quantity": 12,
+    "brand": "Mahle",
+    "vehicle_compatibility": [
+      2,
+      3
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 4,
+    "name": "Spark Plugs (Set of 4)",
+    "price": 120.0,
+    "description": "Iridium spark plugs for improved ignition.",
+    "category": "Engine Parts",
+    "image": "spark_plugs.jpg",
+    "in_stock": true,
+    "quantity": 20,
+    "brand": "NGK",
+    "vehicle_compatibility": [
+      1,
+      4,
+      5
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 5,
+    "name": "Headlight Bulbs (Pair)",
+    "price": 95.0,
+    "description": "Bright and long-lasting headlight bulbs.",
+    "category": "Electrical",
+    "image": "headlight.jpg",
+    "in_stock": false,
+    "quantity": 0,
+    "brand": "Hella",
+    "vehicle_compatibility": [
+      "4"
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:48:28.012728"
+  },
+  {
+    "id": 6,
+    "name": "Transmission Fluid (4L)",
+    "price": 180.0,
+    "description": "High-quality transmission fluid for smooth shifts.",
+    "category": "Fluids",
+    "image": "transmission-fluid.png",
+    "in_stock": true,
+    "quantity": 18,
+    "brand": "Mobil",
+    "vehicle_compatibility": [
+      6,
+      7
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 7,
+    "name": "Brake Pads - Performance",
+    "price": 190.0,
+    "description": "Performance brake pads for spirited driving.",
+    "category": "Brakes",
+    "image": "brake_pads.jpg",
+    "in_stock": true,
+    "quantity": 16,
+    "brand": "Brembo",
+    "vehicle_compatibility": [
+      1,
+      3,
+      4
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 8,
+    "name": "Engine Oil 5L - High Mileage",
+    "price": 210.0,
+    "description": "Synthetic blend for high-mileage engines.",
+    "category": "Fluids",
+    "image": "engine_oil.jpg",
+    "in_stock": true,
+    "quantity": 22,
+    "brand": "Shell",
+    "vehicle_compatibility": [
+      2,
+      5
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 9,
+    "name": "Cabin Air Filter",
+    "price": 35.0,
+    "description": "Premium cabin filter for clean interior air.",
+    "category": "Filters",
+    "image": "air_filter.jpg",
+    "in_stock": true,
+    "quantity": 30,
+    "brand": "Valeo",
+    "vehicle_compatibility": [
+      1,
+      2,
+      3
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 10,
+    "name": "Spark Plugs (Set of 6)",
+    "price": 180.0,
+    "description": "Premium spark plugs for V6 engines.",
+    "category": "Engine Parts",
+    "image": "spark_plugs.jpg",
+    "in_stock": true,
+    "quantity": 10,
+    "brand": "Denso",
+    "vehicle_compatibility": [
+      3,
+      6
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 11,
+    "name": "Wiper Blades (Pair)",
+    "price": 45.0,
+    "description": "All-weather wiper blades for clear visibility.",
+    "category": "Electrical",
+    "image": "headlight.jpg",
+    "in_stock": true,
+    "quantity": 18,
+    "brand": "Bosch",
+    "vehicle_compatibility": [
+      1,
+      2,
+      3
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 12,
+    "name": "Power Steering Fluid (1L)",
+    "price": 40.0,
+    "description": "Quality fluid for smooth steering.",
+    "category": "Fluids",
+    "image": "transmission-fluid.png",
+    "in_stock": true,
+    "quantity": 25,
+    "brand": "Valvoline",
+    "vehicle_compatibility": [
+      4,
+      7
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 13,
+    "name": "Brake Pads - Heavy Duty",
+    "price": 210.0,
+    "description": "Heavy-duty pads for trucks and SUVs.",
+    "category": "Brakes",
+    "image": "brake_pads.jpg",
+    "in_stock": true,
+    "quantity": 9,
+    "brand": "Bosch",
+    "vehicle_compatibility": [
+      3,
+      4
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 14,
+    "name": "Engine Oil 1L - Synthetic",
+    "price": 55.0,
+    "description": "Top-up synthetic engine oil.",
+    "category": "Fluids",
+    "image": "engine_oil.jpg",
+    "in_stock": true,
+    "quantity": 50,
+    "brand": "Castrol",
+    "vehicle_compatibility": [
+      1,
+      2
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 15,
+    "name": "Air Filter - Economy",
+    "price": 60.0,
+    "description": "Economy air filter with solid performance.",
+    "category": "Filters",
+    "image": "air_filter.jpg",
+    "in_stock": true,
+    "quantity": 40,
+    "brand": "Mahle",
+    "vehicle_compatibility": [
+      5,
+      6
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 16,
+    "name": "Spark Plugs (Copper)",
+    "price": 90.0,
+    "description": "Copper spark plugs for older engines.",
+    "category": "Engine Parts",
+    "image": "spark_plugs.jpg",
+    "in_stock": true,
+    "quantity": 25,
+    "brand": "NGK",
+    "vehicle_compatibility": [
+      2,
+      7
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 17,
+    "name": "Headlight Halogen Bulbs",
+    "price": 75.0,
+    "description": "Standard halogen headlight bulbs.",
+    "category": "Electrical",
+    "image": "headlight.jpg",
+    "in_stock": true,
+    "quantity": 35,
+    "brand": "Hella",
+    "vehicle_compatibility": [
+      1,
+      2,
+      3
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 18,
+    "name": "Transmission Fluid - ATF",
+    "price": 165.0,
+    "description": "Automatic transmission fluid.",
+    "category": "Fluids",
+    "image": "transmission-fluid.png",
+    "in_stock": true,
+    "quantity": 15,
+    "brand": "Mobil",
+    "vehicle_compatibility": [
+      1,
+      4
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 19,
+    "name": "Brake Pads - Ceramic",
+    "price": 200.0,
+    "description": "Low-dust ceramic brake pads.",
+    "category": "Brakes",
+    "image": "brake_pads.jpg",
+    "in_stock": true,
+    "quantity": 13,
+    "brand": "Brembo",
+    "vehicle_compatibility": [
+      5,
+      6
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 20,
+    "name": "Engine Oil 5L - Economy",
+    "price": 180.0,
+    "description": "Economy synthetic blend.",
+    "category": "Fluids",
+    "image": "engine_oil.jpg",
+    "in_stock": true,
+    "quantity": 32,
+    "brand": "Shell",
+    "vehicle_compatibility": [
+      3,
+      4
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 21,
+    "name": "Cabin Air Filter - Carbon",
+    "price": 48.0,
+    "description": "Activated carbon cabin filter.",
+    "category": "Filters",
+    "image": "air_filter.jpg",
+    "in_stock": true,
+    "quantity": 27,
+    "brand": "Valeo",
+    "vehicle_compatibility": [
+      6,
+      7
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 22,
+    "name": "Spark Plugs (Platinum)",
+    "price": 150.0,
+    "description": "Long-life platinum spark plugs.",
+    "category": "Engine Parts",
+    "image": "spark_plugs.jpg",
+    "in_stock": true,
+    "quantity": 11,
+    "brand": "Denso",
+    "vehicle_compatibility": [
+      2,
+      3
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 23,
+    "name": "Wiper Blades - Premium",
+    "price": 65.0,
+    "description": "Premium wiper blades set.",
+    "category": "Electrical",
+    "image": "headlight.jpg",
+    "in_stock": true,
+    "quantity": 20,
+    "brand": "Bosch",
+    "vehicle_compatibility": [
+      3,
+      4
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  },
+  {
+    "id": 24,
+    "name": "Power Steering Fluid - Synthetic",
+    "price": 60.0,
+    "description": "Synthetic power steering fluid.",
+    "category": "Fluids",
+    "image": "transmission-fluid.png",
+    "in_stock": true,
+    "quantity": 18,
+    "brand": "Valvoline",
+    "vehicle_compatibility": [
+      1,
+      2
+    ],
+    "created_at": "2026-02-06T10:42:11.893692",
+    "updated_at": "2026-02-06T10:42:11.893692"
+  }
+]

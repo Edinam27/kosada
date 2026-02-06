@@ -1,0 +1,27 @@
+nora_car_parts/
+├── app.py             # Main Flask application
+├── config.py          # Configuration settings
+├── static/
+│   ├── css/
+│   │   └── main.css   # Compiled Tailwind CSS
+│   ├── js/
+│   │   └── main.js    # JavaScript functionalities
+│   └── images/        # Website images and logos
+├── templates/
+│   ├── base.html      # Base template with common elements
+│   ├── index.html     # Homepage
+│   ├── product.html   # Product display page
+│   ├── category.html  # Category listing page
+│   ├── cart.html      # Shopping cart
+│   └── checkout.html  # Checkout process
+├── models/
+│   ├── __init__.py
+│   ├── product.py     # Product model
+│   └── order.py       # Order model
+├── routes/
+│   ├── __init__.py
+│   ├── main.py        # Main routes
+│   ├── products.py    # Product routes
+│   └── checkout.py    # Checkout and payment routes
+├── requirements.txt   # Project dependencies
+└── README.md          # Project documentation

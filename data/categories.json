@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Brakes",
+    "description": "Brake pads, discs, hydraulic, calipers, and brake system components",
+    "image": "brake_pads.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Fluids",
+    "description": "Engine oils, transmission fluids, brake fluids, and coolants",
+    "image": "engine_oil.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Filters",
+    "description": "Air filters, oil filters, fuel filters, and cabin filters",
+    "image": "air_filter.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Ignition",
+    "description": "Spark plugs, ignition coils, and ignition system components",
+    "image": "spark_plugs.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Lighting",
+    "description": "Headlights, taillights, bulbs, and lighting accessories",
+    "image": "headlight.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Suspension",
+    "description": "Shock absorbers, struts, springs, and suspension components",
+    "image": "suspension.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Electrical",
+    "description": "Batteries, alternators, starters, and electrical components",
+    "image": "battery.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Cooling",
+    "description": "Radiators, water pumps, thermostats, and cooling system parts",
+    "image": "radiator.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Engine",
+    "description": "Engine components, gaskets, belts, and engine accessories",
+    "image": "engine_parts.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Sensors",
+    "description": "Temperature sensors, pressure sensors, and diagnostic components",
+    "image": "sensors.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Exterior",
+    "description": "Body parts, mirrors, trim, and exterior accessories",
+    "image": "exterior.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Fuel System",
+    "description": "Fuel pumps, injectors, fuel lines, and fuel system components",
+    "image": "fuel_system.jpg"
+  }
+]

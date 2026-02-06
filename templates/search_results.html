@@ -1,0 +1,249 @@
+{% extends 'base.html' %} {% block title %}Search Results for "{{ query }}" -
+KOSADA MOTORS{% endblock %} {% block content %}
+<div class="container mx-auto px-4 py-8">
+  <!-- Breadcrumbs -->
+  <nav class="text-sm mb-6">
+    <ol class="list-none p-0 inline-flex">
+      <li class="flex items-center">
+        <a
+          href="{{ url_for('index') }}"
+          class="text-[#033246] hover:text-[#C23845]"
+          >Home</a
+        >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4 mx-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </li>
+      <li>
+        <span class="text-gray-500">Search Results</span>
+      </li>
+    </ol>
+  </nav>
+
+  <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 mb-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-[#033246] mb-1">Results for "{{ query }}"</h1>
+        <p class="text-gray-600">{{ total }} results</p>
+      </div>
+      <form method="get" action="{{ url_for('search') }}" class="mt-4 md:mt-0 grid grid-cols-2 md:grid-cols-6 gap-2">
+        <input type="hidden" name="q" value="{{ query }}" />
+        <select name="category" class="border border-gray-300 rounded-lg p-2">
+          <option value="">All Categories</option>
+          {% for c in categories %}
+          <option value="{{ c }}" {% if active_category == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+        <select name="brand" class="border border-gray-300 rounded-lg p-2">
+          <option value="">All Brands</option>
+          {% for b in brands %}
+          <option value="{{ b }}" {% if active_brand == b %}selected{% endif %}>{{ b }}</option>
+          {% endfor %}
+        </select>
+        <select name="sort" class="border border-gray-300 rounded-lg p-2">
+          <option value="relevance" {% if sort == 'relevance' %}selected{% endif %}>Relevance</option>
+          <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+          <option value="name_asc" {% if sort == 'name_asc' %}selected{% endif %}>Name: A to Z</option>
+        </select>
+        <input name="min_price" value="{{ min_price or '' }}" type="number" step="0.01" placeholder="Min GHS" class="border border-gray-300 rounded-lg p-2" />
+        <input name="max_price" value="{{ max_price or '' }}" type="number" step="0.01" placeholder="Max GHS" class="border border-gray-300 rounded-lg p-2" />
+        <div class="flex items-center space-x-2">
+          <input id="in_stock" name="in_stock" value="true" type="checkbox" {% if active_in_stock %}checked{% endif %} />
+          <label for="in_stock" class="text-sm">In Stock Only</label>
+        </div>
+        <button type="submit" class="bg-[#033246] text-white rounded-lg px-4 py-2">Apply</button>
+      </form>
+    </div>
+  </div>
+
+  {% if products %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    {% for product in products %}
+    <div
+      class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300"
+    >
+      <div class="h-48 overflow-hidden">
+        <img
+          src="{{ product.image if product.image.startswith('http') else url_for('static', filename='images/' + product.image) }}"
+          alt="{{ product.name }}"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="p-4">
+        <h3 class="text-lg font-bold text-[#033246] mb-2">{{ product.name|highlight(query) }}</h3>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">{{ product.description|highlight(query) }}</p>
+        <div class="flex justify-between items-center">
+          <span class="text-xl font-bold text-[#C23845]"
+            >{{ product.price|currency }}</span
+          >
+          <span
+            class="text-sm {% if product.in_stock %}text-green-600{% else %}text-red-600{% endif %}"
+          >
+            {% if product.in_stock %}In Stock{% else %}Out of Stock{% endif %}
+          </span>
+        </div>
+        <a
+          href="{{ url_for('product_detail', product_id=product.id) }}"
+          class="block text-center mt-4 bg-[#033246] text-white py-2 rounded-lg hover:bg-[#287393] transition duration-300"
+        >
+          View Details
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Suggested Categories -->
+  <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 mb-8">
+    <h2 class="text-xl font-bold text-[#033246] mb-4">Browse by Category</h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+      {% for category in categories %}
+      <a
+        href="{{ url_for('category', category_name=category) }}"
+        class="bg-gray-100 rounded-lg p-3 text-center hover:bg-gray-200 transition duration-300"
+      >
+        <span class="font-medium text-[#033246]">{{ category }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div
+    class="bg-white rounded-xl shadow-md overflow-hidden p-8 text-center mb-8"
+  >
+    <div class="w-24 h-24 mx-auto mb-6 text-gray-400">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-full w-full"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+        />
+      </svg>
+    </div>
+    <h2 class="text-2xl font-bold text-[#033246] mb-2">No results found</h2>
+    <p class="text-gray-600 mb-6">
+      We couldn't find any products matching "{{ query }}".
+    </p>
+
+    <div class="max-w-md mx-auto mb-6">
+      <h3 class="font-bold text-[#033246] mb-2">Search Tips:</h3>
+      <ul class="text-left text-gray-600 list-disc pl-6 space-y-1">
+        <li>Check your spelling</li>
+        <li>Try using more general keywords</li>
+        <li>Try searching by product category</li>
+        <li>Try searching by vehicle make or model</li>
+      </ul>
+    </div>
+
+    <a
+      href="{{ url_for('index') }}"
+      class="inline-block bg-[#033246] hover:bg-[#287393] text-white font-bold py-3 px-6 rounded-lg transition duration-300"
+    >
+      Back to Home
+    </a>
+  </div>
+
+  <!-- Popular Products -->
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-[#033246] mb-6">Popular Products</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for product in products %}
+      <div
+        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300"
+      >
+        <div class="h-48 overflow-hidden">
+          <img
+            src="{{ url_for('static', filename='images/' + product.image) }}"
+            alt="{{ product.name }}"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="p-4">
+          <h3 class="text-lg font-bold text-[#033246] mb-2">
+            {{ product.name }}
+          </h3>
+          <div class="flex justify-between items-center">
+            <span class="text-xl font-bold text-[#C23845]"
+              >{{ product.price|currency }}</span
+            >
+          </div>
+          <a
+            href="{{ url_for('product_detail', product_id=product.id) }}"
+            class="block text-center mt-4 bg-[#033246] text-white py-2 rounded-lg hover:bg-[#287393] transition duration-300"
+          >
+            View Details
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="mt-8 flex justify-center">
+    <nav class="inline-flex rounded-md shadow">
+      <a href="{{ url_for('search', q=query, category=active_category, brand=active_brand, in_stock='true' if active_in_stock else None, min_price=min_price, max_price=max_price, sort=sort, page=page-1) }}" class="py-2 px-4 bg-white border border-gray-300 rounded-l-md text-sm font-medium text-gray-500 hover:bg-gray-50 {% if page <= 1 %}opacity-50 pointer-events-none{% endif %}">Previous</a>
+      <span class="py-2 px-4 bg-[#033246] border border-[#033246] text-sm font-medium text-white">{{ page }} / {{ total_pages }}</span>
+      <a href="{{ url_for('search', q=query, category=active_category, brand=active_brand, in_stock='true' if active_in_stock else None, min_price=min_price, max_price=max_price, sort=sort, page=page+1) }}" class="py-2 px-4 bg-white border border-gray-300 rounded-r-md text-sm font-medium text-gray-500 hover:bg-gray-50 {% if page >= total_pages %}opacity-50 pointer-events-none{% endif %}">Next</a>
+    </nav>
+  </div>
+
+  <!-- Category Blocks -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+    <div
+      class="bg-gradient-to-r from-[#033246] to-[#287393] text-white rounded-xl overflow-hidden"
+    >
+      <div class="p-6">
+        <h2 class="text-xl font-bold mb-2">Need Help Finding Parts?</h2>
+        <p class="mb-4">
+          Our team can help you find the exact parts you need for your vehicle.
+        </p>
+        <a
+          href="#"
+          class="inline-block bg-white text-[#033246] hover:bg-gray-100 font-bold py-2 px-6 rounded-lg transition duration-300"
+        >
+          Contact Us
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="bg-gradient-to-r from-[#033246] to-[#287393] text-white rounded-xl overflow-hidden"
+    >
+      <div class="p-6">
+        <h2 class="text-xl font-bold mb-2">Vehicle-Specific Parts</h2>
+        <p class="mb-4">
+          Find parts designed specifically for your make and model.
+        </p>
+        <a
+          href="#"
+          class="inline-block bg-white text-[#033246] hover:bg-gray-100 font-bold py-2 px-6 rounded-lg transition duration-300"
+        >
+          Shop by Vehicle
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

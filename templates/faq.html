@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}Frequently Asked Questions - Nora's Car Parts{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-[#033246] to-[#287393] text-white rounded-xl overflow-hidden mb-12">
+        <div class="p-8 md:p-12 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h1>
+            <p class="text-lg mb-4">Find answers to common questions about our products and services</p>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-md p-6 mb-12">
+        <!-- FAQ Accordion -->
+        <div class="space-y-6">
+            <!-- Question 1 (SEO Top Rank: Fitment) -->
+            <div class="border-b border-gray-200 pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-seo-1')">
+                    <h3 class="text-xl font-semibold text-[#033246]">How do I know if a car part fits my vehicle?</h3>
+                    <svg id="faq-seo-1-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-seo-1" class="mt-3 hidden">
+                    <p class="text-gray-700">To ensure fitment, always check your vehicle's Year, Make, and Model (YMM). You can use our vehicle selector tool on the product page or refer to your owner's manual. The Part Number is the most accurate way to verify compatibility.</p>
+                </div>
+            </div>
+
+            <!-- Question 2 (SEO Top Rank: OEM vs Aftermarket) -->
+            <div class="border-b border-gray-200 pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-seo-2')">
+                    <h3 class="text-xl font-semibold text-[#033246]">What is the difference between OEM and aftermarket parts?</h3>
+                    <svg id="faq-seo-2-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-seo-2" class="mt-3 hidden">
+                    <p class="text-gray-700">OEM (Original Equipment Manufacturer) parts are made by the car's manufacturer and are identical to the original parts. Aftermarket parts are made by third-party companies. Aftermarket parts are often more affordable and can offer equal or better quality, while OEM parts guarantee a perfect factory match.</p>
+                </div>
+            </div>
+
+            <!-- Question 3 (SEO Top Rank: Quality/Reliability) -->
+            <div class="border-b border-gray-200 pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-seo-3')">
+                    <h3 class="text-xl font-semibold text-[#033246]">Are aftermarket car parts reliable?</h3>
+                    <svg id="faq-seo-3-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-seo-3" class="mt-3 hidden">
+                    <p class="text-gray-700">Yes, high-quality aftermarket parts are very reliable. Many are manufactured by the same companies that produce OEM parts. At KOSADA MOTORS, we only stock aftermarket brands that meet or exceed industry safety and performance standards.</p>
+                </div>
+            </div>
+
+            <!-- Existing Questions -->
+
+            
+            <!-- Question 2 -->
+            <div class="border-b border-gray-200 pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-2')">
+                    <h3 class="text-xl font-semibold text-[#033246]">What is your return policy?</h3>
+                    <svg id="faq-2-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-2" class="mt-3 hidden">
+                    <p class="text-gray-700">We accept returns within 30 days of purchase for most items, provided they are in their original condition and packaging. Some items, such as electrical components that have been installed, may not be eligible for return. Please contact our customer service team to initiate a return.</p>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="border-b border-gray-200 pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-3')">
+                    <h3 class="text-xl font-semibold text-[#033246]">Do you offer installation services?</h3>
+                    <svg id="faq-3-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-3" class="mt-3 hidden">
+                    <p class="text-gray-700">While we don't offer installation services directly, we have partnerships with several trusted mechanics and service centers in Accra. We can provide recommendations based on your location and the specific parts you've purchased.</p>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="border-b border-gray-200 pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-4')">
+                    <h3 class="text-xl font-semibold text-[#033246]">How long does shipping take?</h3>
+                    <svg id="faq-4-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-4" class="mt-3 hidden">
+                    <p class="text-gray-700">Shipping times vary depending on your location. For Accra and surrounding areas, we typically deliver within 1-2 business days. For other regions in Ghana, delivery usually takes 3-5 business days. International shipping is available for select countries and may take 7-14 business days.</p>
+                </div>
+            </div>
+            
+            <!-- Question 5 -->
+            <div class="border-b border-gray-200 pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-5')">
+                    <h3 class="text-xl font-semibold text-[#033246]">Do you offer warranties on your products?</h3>
+                    <svg id="faq-5-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-5" class="mt-3 hidden">
+                    <p class="text-gray-700">Yes, most of our products come with manufacturer warranties. The warranty period varies by product and manufacturer, typically ranging from 6 months to 2 years. Warranty information is listed on each product page, and we also include warranty documentation with your purchase.</p>
+                </div>
+            </div>
+            
+            <!-- Question 6 -->
+            <div class="border-b border-gray-200 pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-6')">
+                    <h3 class="text-xl font-semibold text-[#033246]">Can I order parts that aren't listed on your website?</h3>
+                    <svg id="faq-6-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-6" class="mt-3 hidden">
+                    <p class="text-gray-700">Yes, we can special order parts that aren't listed on our website. Please contact our customer service team with details about the specific part you need, including your vehicle's make, model, and year. We'll check availability and provide you with pricing and delivery timeframes.</p>
+                </div>
+            </div>
+            
+            <!-- Question 7 -->
+            <div class="pb-6">
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq('faq-7')">
+                    <h3 class="text-xl font-semibold text-[#033246]">What payment methods do you accept?</h3>
+                    <svg id="faq-7-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#287393] transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-7" class="mt-3 hidden">
+                    <p class="text-gray-700">We accept various payment methods including Visa, Mastercard, Mobile Money (MTN, Vodafone, AirtelTigo), and bank transfers. For in-store purchases, we also accept cash payments.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Still Have Questions Section -->
+    <div class="bg-gray-100 rounded-xl p-8 text-center">
+        <h2 class="text-2xl font-bold text-[#033246] mb-4">Still Have Questions?</h2>
+        <p class="text-gray-700 mb-6">Our customer service team is here to help you with any other questions you might have.</p>
+        <a href="{{ url_for('contact') }}" class="inline-block bg-[#033246] text-white py-2 px-6 rounded-lg hover:bg-[#287393] transition duration-300">Contact Us</a>
+    </div>
+</div>
+
+<!-- JavaScript for FAQ accordion -->
+<script>
+    function toggleFaq(id) {
+        const element = document.getElementById(id);
+        const icon = document.getElementById(id + '-icon');
+        
+        if (element.classList.contains('hidden')) {
+            element.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+        } else {
+            element.classList.add('hidden');
+            icon.classList.remove('rotate-180');
+        }
+    }
+</script>
+{% endblock %}

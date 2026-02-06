@@ -1,0 +1,443 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ category }} - Nora's Car Parts{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Breadcrumbs -->
+    <nav class="text-sm mb-6">
+        <ol class="list-none p-0 inline-flex">
+            <li class="flex items-center">
+                <a href="{{ url_for('index') }}" class="text-[#033246] hover:text-[#C23845]">Home</a>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mx-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </li>
+            <li>
+                <span class="text-gray-500">{{ category }}</span>
+            </li>
+        </ol>
+    </nav>
+
+    <div class="flex flex-col md:flex-row gap-8">
+        <!-- Sidebar Filters -->
+        <div class="w-full md:w-1/4">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+                <h2 class="text-xl font-bold text-[#033246] mb-4">Filter By</h2>
+                
+                <!-- Price Range -->
+                <div class="mb-6">
+                    <h3 class="font-bold mb-3">Price Range</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Under GH₵ 100</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">GH₵ 100 - GH₵ 200</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">GH₵ 200 - GH₵ 500</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Over GH₵ 500</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Availability -->
+                <div class="mb-6">
+                    <h3 class="font-bold mb-3">Availability</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">In Stock</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Out of Stock</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Brand -->
+                <div class="mb-6">
+                    <h3 class="font-bold mb-3">Brand</h3>
+                    <div class="max-h-60 overflow-y-auto pr-2 space-y-2">
+                        <!-- Car Manufacturers -->
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Toyota</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Honda</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Nissan</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Ford</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Hyundai</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Kia</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Volkswagen</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">BMW</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Mercedes-Benz</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Mazda</span>
+                        </label>
+                        
+                        <!-- Auto Parts Manufacturers -->
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Bosch</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Denso</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">NGK</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Continental</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Valeo</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">ACDelco</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Brembo</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Delphi</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Castrol</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Mobil</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Shell</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Mahle</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Hella</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">KYB</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox h-4 w-4 text-[#033246]">
+                            <span class="ml-2 text-gray-700">Gates</span>
+                        </label>
+                    </div>
+                    <button class="mt-2 text-sm text-[#033246] hover:underline">Show all brands</button>
+                </div>
+                
+                <button class="w-full bg-[#033246] hover:bg-[#287393] text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                    Apply Filters
+                </button>
+            </div>
+        </div>
+        
+        <!-- Product Listings -->
+        <div class="w-full md:w-3/4">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 mb-6">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
+                    <h1 class="text-2xl font-bold text-[#033246]">{{ category }} ({{ products|length }})</h1>
+                    
+                    <div class="flex items-center space-x-2 mt-4 sm:mt-0">
+                        <span class="text-gray-600">Sort By:</span>
+                        <select class="border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#287393]">
+                            <option>Featured</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Name: A to Z</option>
+                        </select>
+                    </div>
+                </div>
+                
+                {% if products %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for product in products %}
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold text-[#033246] mb-2">{{ product.name }}</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">{{ product.description }}</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xl font-bold text-[#C23845]">{{ product.price|currency }}</span>
+                                <span class="text-sm {% if product.in_stock %}text-green-600{% else %}text-red-600{% endif %}">
+                                    {% if product.in_stock %}In Stock{% else %}Out of Stock{% endif %}
+                                </span>
+                              </div>
+                              <a href="{{ url_for('product_detail', product_id=product.id) }}" class="block text-center mt-4 bg-[#033246] text-white py-2 rounded-lg hover:bg-[#287393] transition duration-300">
+                                  View Details
+                              </a>
+                          </div>
+                      </div>
+                      {% endfor %}
+                  </div>
+                  
+                  <!-- Pagination -->
+                  <div class="mt-8 flex justify-center">
+                      <nav class="inline-flex rounded-md shadow">
+                          <a href="#" class="py-2 px-4 bg-white border border-gray-300 rounded-l-md text-sm font-medium text-gray-500 hover:bg-gray-50">
+                              Previous
+                          </a>
+                          <a href="#" class="py-2 px-4 bg-[#033246] border border-[#033246] text-sm font-medium text-white">
+                              1
+                          </a>
+                          <a href="#" class="py-2 px-4 bg-white border border-gray-300 text-sm font-medium text-gray-500 hover:bg-gray-50">
+                              2
+                          </a>
+                          <a href="#" class="py-2 px-4 bg-white border border-gray-300 text-sm font-medium text-gray-500 hover:bg-gray-50">
+                              3
+                          </a>
+                          <span class="py-2 px-4 bg-white border border-gray-300 text-sm font-medium text-gray-700">
+                              ...
+                          </span>
+                          <a href="#" class="py-2 px-4 bg-white border border-gray-300 text-sm font-medium text-gray-500 hover:bg-gray-50">
+                              8
+                          </a>
+                          <a href="#" class="py-2 px-4 bg-white border border-gray-300 rounded-r-md text-sm font-medium text-gray-500 hover:bg-gray-50">
+                              Next
+                          </a>
+                      </nav>
+                  </div>
+                  {% else %}
+                  <div class="text-center py-12">
+                      <div class="w-16 h-16 mx-auto mb-4 text-gray-400">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-full w-full" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                      </div>
+                      <h2 class="text-xl font-bold text-[#033246] mb-2">No products found</h2>
+                      <p class="text-gray-600 mb-6">We couldn't find any products in this category at the moment.</p>
+                      <a href="{{ url_for('index') }}" class="inline-block bg-[#033246] hover:bg-[#287393] text-white font-bold py-2 px-6 rounded-lg transition duration-300">
+                          Back to Home
+                      </a>
+                  </div>
+                  {% endif %}
+              </div>
+              
+              <!-- Category Description -->
+              <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 mb-6">
+                  <h2 class="text-xl font-bold text-[#033246] mb-4">About {{ category }}</h2>
+                  
+                  <div class="prose text-gray-700">
+                      <!-- Category-specific descriptions would be dynamically generated -->
+                      {% if category == 'Brakes' %}
+                      <p>Our brake components are designed for optimal stopping power and safety. Find high-quality brake pads, rotors, calipers, and more from trusted manufacturers.</p>
+                      <p>Regular brake maintenance is crucial for your vehicle's safety. We recommend checking your brakes every 10,000-15,000 kilometers.</p>
+                      {% elif category == 'Fluids' %}
+                      <p>Keep your vehicle running smoothly with our premium automotive fluids. We stock engine oils, transmission fluids, brake fluids, coolants, and more.</p>
+                      <p>Regular fluid changes are essential for extending your vehicle's lifespan and maintaining performance.</p>
+                      {% elif category == 'Filters' %}
+                      <p>Our selection of filters helps keep your engine clean and running efficiently. Choose from air filters, oil filters, fuel filters, and cabin air filters from top brands.</p>
+                      <p>Regular filter replacement ensures optimal engine performance and fuel economy.</p>
+                      {% elif category == 'Ignition' %}
+                      <p>Our ignition components ensure reliable engine starting and performance. Browse our selection of spark plugs, ignition coils, distributors, and more.</p>
+                      <p>Maintaining your ignition system helps prevent starting problems and ensures efficient combustion.</p>
+                      {% elif category == 'Lighting' %}
+                      <p>Improve visibility and safety with our automotive lighting products. We offer headlights, tail lights, indicator lights, and interior lighting solutions.</p>
+                      <p>Proper lighting is crucial for safe driving, especially during Ghana's rainy season.</p>
+                      {% elif category == 'Suspension' %}
+                      <p>Our suspension components provide a smooth ride and proper handling. Find shock absorbers, struts, control arms, and more for your vehicle.</p>
+                      <p>A well-maintained suspension system ensures comfort, safety, and extends the life of your tires.</p>
+                      {% elif category == 'Electrical' %}
+                      <p>Browse our comprehensive range of electrical components including batteries, alternators, starters, wiring, and sensors for your vehicle.</p>
+                      <p>Electrical system maintenance is essential for preventing breakdowns and ensuring reliable operation of all vehicle systems.</p>
+                      {% else %}
+                      <p>Browse our selection of high-quality {{ category | lower }} for your vehicle. We stock only genuine and trusted aftermarket parts to ensure reliability and performance.</p>
+                      <p>Regular maintenance with quality parts extends your vehicle's lifespan and ensures safe operation on Ghana's roads.</p>
+                      {% endif %}
+                  </div>
+              </div>
+              
+              <!-- Related Categories -->
+              <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+                  <h2 class="text-xl font-bold text-[#033246] mb-4">Related Categories</h2>
+                  
+                  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                      {% for cat in categories %}
+                          {% if cat != category %}
+                          <a href="{{ url_for('category', category_name=cat) }}" class="bg-gray-100 rounded-lg p-3 text-center hover:bg-gray-200 transition duration-300">
+                              <span class="font-medium text-[#033246]">{{ cat }}</span>
+                          </a>
+                          {% endif %}
+                      {% endfor %}
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Popular Products Banner -->
+      <div class="mt-12 bg-gradient-to-r from-[#033246] to-[#287393] text-white rounded-xl overflow-hidden">
+          <div class="container mx-auto px-6 py-8">
+              <div class="flex flex-col md:flex-row justify-between items-center">
+                  <div>
+                      <h2 class="text-2xl font-bold mb-2">Bestsellers in {{ category }}</h2>
+                      <p class="mb-4 md:mb-0">Check out our most popular products in this category</p>
+                  </div>
+                  <a href="#" class="bg-white text-[#033246] hover:bg-gray-100 font-bold py-2 px-6 rounded-lg transition duration-300">
+                      View Bestsellers
+                  </a>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Vehicle Compatibility Section -->
+      <div class="mt-12 mb-12">
+          <div class="container mx-auto px-4">
+              <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+                  <h2 class="text-xl font-bold text-[#033246] mb-4">Find Parts By Vehicle</h2>
+                  
+                  <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                      <div>
+                          <label for="make" class="block text-gray-700 mb-2">Vehicle Make</label>
+                          <select id="make" name="make" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]">
+                              <option value="">Select Make</option>
+                              <option value="toyota">Toyota</option>
+                              <option value="honda">Honda</option>
+                              <option value="nissan">Nissan</option>
+                              <option value="hyundai">Hyundai</option>
+                              <option value="ford">Ford</option>
+                          </select>
+                      </div>
+                      
+                      <div>
+                          <label for="model" class="block text-gray-700 mb-2">Vehicle Model</label>
+                          <select id="model" name="model" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]" disabled>
+                              <option value="">Select Model</option>
+                          </select>
+                      </div>
+                      
+                      <div>
+                          <label for="year" class="block text-gray-700 mb-2">Year</label>
+                          <select id="year" name="year" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]" disabled>
+                              <option value="">Select Year</option>
+                          </select>
+                      </div>
+                      
+                      <div class="flex items-end">
+                          <button type="submit" class="w-full bg-[#033246] hover:bg-[#287393] text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                              Find Parts
+                          </button>
+                      </div>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </div>
+  {% endblock %}
+  
+  {% block scripts %}
+  <script>
+      // Simple mock-up of vehicle selection script
+      document.addEventListener('DOMContentLoaded', function() {
+          const makeSelect = document.getElementById('make');
+          const modelSelect = document.getElementById('model');
+          const yearSelect = document.getElementById('year');
+          
+          makeSelect.addEventListener('change', function() {
+              if (this.value) {
+                  // Enable model dropdown
+                  modelSelect.disabled = false;
+                  
+                  // Clear previous options
+                  modelSelect.innerHTML = '<option value="">Select Model</option>';
+                  
+                  // Add dummy models based on selected make
+                  if (this.value === 'toyota') {
+                      addOptions(modelSelect, ['Corolla', 'Camry', 'RAV4', 'Land Cruiser', 'Hilux']);
+                  } else if (this.value === 'honda') {
+                      addOptions(modelSelect, ['Civic', 'Accord', 'CR-V', 'Pilot']);
+                  } else if (this.value === 'nissan') {
+                      addOptions(modelSelect, ['Altima', 'Sentra', 'Pathfinder', 'Rogue']);
+                  } else if (this.value === 'hyundai') {
+                      addOptions(modelSelect, ['Elantra', 'Sonata', 'Tucson', 'Santa Fe']);
+                  } else if (this.value === 'ford') {
+                      addOptions(modelSelect, ['Focus', 'Fusion', 'Escape', 'Explorer', 'F-150']);
+                  }
+              } else {
+                  modelSelect.disabled = true;
+                  yearSelect.disabled = true;
+              }
+          });
+          
+          modelSelect.addEventListener('change', function() {
+              if (this.value) {
+                  // Enable year dropdown
+                  yearSelect.disabled = false;
+                  
+                  // Clear previous options
+                  yearSelect.innerHTML = '<option value="">Select Year</option>';
+                  
+                  // Add some years
+                  const currentYear = new Date().getFullYear();
+                  for (let i = currentYear; i >= currentYear - 15; i--) {
+                      const option = document.createElement('option');
+                      option.value = i;
+                      option.textContent = i;
+                      yearSelect.appendChild(option);
+                  }
+              } else {
+                  yearSelect.disabled = true;
+              }
+          });
+          
+          function addOptions(selectElement, options) {
+              options.forEach(function(optionText) {
+                  const option = document.createElement('option');
+                  option.value = optionText.toLowerCase();
+                  option.textContent = optionText;
+                  selectElement.appendChild(option);
+              });
+          }
+      });
+  </script>
+  {% endblock %}

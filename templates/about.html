@@ -1,0 +1,305 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About Us - Nora's Car Parts{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-[#033246] to-[#287393] text-white rounded-xl overflow-hidden mb-12">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="p-8 md:p-12">
+                <h1 class="text-3xl md:text-5xl font-bold mb-4">About Nora's Car Parts</h1>
+                <p class="text-lg mb-4">Your trusted source for quality automotive parts in Ghana since 2020</p>
+            </div>
+            <div class="hidden md:block">
+                <img src="{{ url_for('static', filename='images/about-hero.jpg') }}" alt="Our Store" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Our Story Section -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden p-8 mb-12">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-[#033246] mb-6 text-center">Our Story</h2>
+            
+            <div class="prose prose-lg mx-auto">
+                <p>Nora's Car Parts was founded in 2020 with a simple mission: to provide high-quality automotive parts at affordable prices to car owners and mechanics across Ghana.</p>
+                
+                <p>Our founder, Nora Mensah, noticed that finding reliable auto parts in Ghana was often a challenge. With a background in automotive engineering and a passion for helping others, she decided to establish a company that would address this gap in the market.</p>
+                
+                <p>Starting with a small shop in Accra, we have since grown to become one of Ghana's most trusted suppliers of automotive parts and accessories. Our commitment to quality, authenticity, and customer satisfaction has earned us a loyal customer base and a reputation for excellence in the industry.</p>
+                
+                <p>Today, we offer thousands of products across multiple categories, serving individual car owners, mechanics, and repair shops throughout Ghana. We continue to expand our inventory and improve our services to meet the growing needs of our customers.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Our Values Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+            <div class="bg-[#033246] text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#033246]">Quality</h3>
+            <p class="text-gray-600">We provide only genuine and high-quality aftermarket parts that meet or exceed industry standards.</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+            <div class="bg-[#033246] text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#033246]">Efficiency</h3>
+            <p class="text-gray-600">We offer fast delivery and convenient payment options to ensure a smooth shopping experience.</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+            <div class="bg-[#033246] text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-[#033246]">Customer Service</h3>
+            <p class="text-gray-600">We prioritize customer satisfaction and provide expert advice to help you find the right parts.</p>
+        </div>
+    </div>
+    
+    <!-- Our Team Section -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden p-8 mb-12">
+        <h2 class="text-3xl font-bold text-[#033246] mb-8 text-center">Meet Our Team</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                    <img src="{{ url_for('static', filename='images/team-1.jpg') }}" alt="Nora Mensah" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-[#033246]">Nora Mensah</h3>
+                <p class="text-gray-600">Founder & CEO</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                    <img src="{{ url_for('static', filename='images/team-2.jpg') }}" alt="Kofi Owusu" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-[#033246]">Kofi Owusu</h3>
+                <p class="text-gray-600">Operations Manager</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                    <img src="{{ url_for('static', filename='images/team-3.jpg') }}" alt="Ama Sarpong" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-[#033246]">Ama Sarpong</h3>
+                <p class="text-gray-600">Customer Service Lead</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                    <img src="{{ url_for('static', filename='images/team-4.jpg') }}" alt="Kwame Boateng" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-[#033246]">Kwame Boateng</h3>
+                <p class="text-gray-600">Technical Specialist</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Our Location Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+            <h3 class="text-xl font-bold text-[#033246] mb-4">Our Location</h3>
+            
+            <p class="text-gray-600 mb-4">Visit our physical store to see our full range of products and speak with our knowledgeable staff.</p>
+            
+            <div class="space-y-2 mb-4">
+                <p class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-[#033246]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>123 Spintex Road, Accra, Ghana</span>
+                </p>
+                
+                <p class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-[#033246]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span>(+233) 20-123-4567</span>
+                </p>
+                
+                <p class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-[#033246]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <span>info@norascarparts.com</span>
+                </p>
+            </div>
+            
+            <h4 class="font-bold text-[#033246] mb-2">Store Hours</h4>
+            <ul class="space-y-1 text-gray-600">
+                <li class="flex justify-between">
+                    <span>Monday - Friday</span>
+                    <span class="font-medium">8:00 AM - 6:00 PM</span>
+                </li>
+                <li class="flex justify-between">
+                    <span>Saturday</span>
+                    <span class="font-medium">9:00 AM - 5:00 PM</span>
+                </li>
+                <li class="flex justify-between">
+                    <span>Sunday</span>
+                    <span class="font-medium">Closed</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="bg-gray-200 rounded-xl h-80 flex items-center justify-center">
+            <!-- This would be replaced with an actual Google Maps embed -->
+            <div class="text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+                <p class="text-gray-600">Map will be displayed here</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Testimonials Section -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden p-8 mb-12">
+        <h2 class="text-3xl font-bold text-[#033246] mb-8 text-center">What Our Customers Say</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <div class="flex text-yellow-400 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                </div>
+                <p class="text-gray-600 mb-4">"The parts I ordered arrived same day, and they were exactly what I needed. Great quality and customer service!"</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-[#033246] rounded-full flex items-center justify-center text-white font-bold mr-3">KB</div>
+                    <div>
+                        <h4 class="font-bold">Kwame Boateng</h4>
+                        <p class="text-gray-500 text-sm">Mechanic, Accra</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <div class="flex text-yellow-400 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                </div>
+                <p class="text-gray-600 mb-4">"I love that I can pay with Mobile Money. The staff is knowledgeable and helped me find the right parts for my Toyota."</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-[#033246] rounded-full flex items-center justify-center text-white font-bold mr-3">AO</div>
+                    <div>
+                        <h4 class="font-bold">Ama Owusu</h4>
+                        <p class="text-gray-500 text-sm">Car Owner, Tema</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <div class="flex text-yellow-400 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                </div>
+                <p class="text-gray-600 mb-4">"As a repair shop owner, I rely on Nora's for all my parts needs. Their inventory is extensive and prices are competitive."</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-[#033246] rounded-full flex items-center justify-center text-white font-bold mr-3">JA</div>
+                    <div>
+                        <h4 class="font-bold">John Agyekum</h4>
+                        <p class="text-gray-500 text-sm">Shop Owner, Kumasi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Call to Action Section -->
+    <div class="bg-gradient-to-r from-[#033246] to-[#287393] text-white rounded-xl overflow-hidden p-8 mb-12">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Find Your Parts?</h2>
+            <p class="text-lg mb-6">Browse our extensive catalog of quality automotive parts or visit our store in Accra.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="{{ url_for('all_products') }}" class="bg-white text-[#033246] font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition duration-300">Shop Now</a>
+                <a href="{{ url_for('contact') }}" class="bg-transparent border-2 border-white text-white font-bold py-3 px-6 rounded-lg hover:bg-white hover:text-[#033246] transition duration-300">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden p-8 mb-12">
+        <h2 class="text-3xl font-bold text-[#033246] mb-8 text-center">Frequently Asked Questions</h2>
+        
+        <div class="max-w-3xl mx-auto space-y-6">
+            <div class="border-b border-gray-200 pb-4">
+                <h3 class="text-xl font-bold text-[#033246] mb-2">Do you offer delivery services?</h3>
+                <p class="text-gray-600">Yes, we offer same-day delivery within Accra and next-day delivery to other major cities in Ghana. Delivery fees vary based on location and order size.</p>
+            </div>
+            
+            <div class="border-b border-gray-200 pb-4">
+                <h3 class="text-xl font-bold text-[#033246] mb-2">What payment methods do you accept?</h3>
+                <p class="text-gray-600">We accept cash, credit/debit cards, bank transfers, and mobile money payments (MTN Mobile Money, Vodafone Cash, and AirtelTigo Money).</p>
+            </div>
+            
+            <div class="border-b border-gray-200 pb-4">
+                <h3 class="text-xl font-bold text-[#033246] mb-2">Do you offer warranties on your products?</h3>
+                <p class="text-gray-600">Yes, all our products come with a standard 30-day warranty. Some products may have extended manufacturer warranties, which will be specified in the product details.</p>
+            </div>
+            
+            <div class="border-b border-gray-200 pb-4">
+                <h3 class="text-xl font-bold text-[#033246] mb-2">Can I return or exchange products?</h3>
+                <p class="text-gray-600">Yes, we accept returns and exchanges within 14 days of purchase, provided the product is in its original condition and packaging. Some restrictions apply to electrical components.</p>
+            </div>
+            
+            <div>
+                <h3 class="text-xl font-bold text-[#033246] mb-2">Do you ship internationally?</h3>
+                <p class="text-gray-600">Currently, we only serve customers within Ghana. We're working on expanding our services to neighboring West African countries in the near future.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

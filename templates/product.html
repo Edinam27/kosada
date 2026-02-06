@@ -1,0 +1,270 @@
+{% extends 'base.html' %} {% block title %}{{ product.name }} - Nora's Car
+Parts{% endblock %} {% block content %}
+<div class="container mx-auto px-4 py-8">
+  <!-- Breadcrumbs -->
+  <nav class="text-sm mb-6">
+    <ol class="list-none p-0 inline-flex">
+      <li class="flex items-center">
+        <a
+          href="{{ url_for('index') }}"
+          class="text-[#033246] hover:text-[#C23845]"
+          >Home</a
+        >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4 mx-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </li>
+      <li class="flex items-center">
+        <a
+          href="{{ url_for('category', category_name=product.category) }}"
+          class="text-[#033246] hover:text-[#C23845]"
+          >{{ product.category }}</a
+        >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4 mx-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </li>
+      <li>
+        <span class="text-gray-500">{{ product.name }}</span>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Product Details -->
+  <div class="bg-white rounded-xl shadow-md overflow-hidden">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-6">
+      <!-- Product Image -->
+      <div class="flex items-center justify-center">
+        <img
+          src="{{ product.image if product.image.startswith('http') else url_for('static', filename='images/' + product.image) }}"
+          alt="{{ product.name }}"
+          class="max-w-full h-auto rounded-lg"
+        />
+      </div>
+
+      <!-- Product Info -->
+      <div>
+        <h1 class="text-3xl font-bold text-[#033246] mb-2">
+          {{ product.name }}
+        </h1>
+
+        <!-- Price -->
+        <div class="mb-6">
+          <span class="text-2xl font-bold text-[#C23845]"
+            >{{ product.price|currency }}</span
+          >
+        </div>
+
+        <!-- Stock Status -->
+        <div class="mb-6">
+          <span
+            class="inline-block px-3 py-1 rounded-full text-sm font-semibold {% if product.in_stock %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}"
+          >
+            {% if product.in_stock %}In Stock{% else %}Out of Stock{% endif %}
+          </span>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold mb-2">Description</h3>
+          <p class="text-gray-700">{{ product.description }}</p>
+        </div>
+
+        <!-- Add to Cart Form -->
+        {% if product.in_stock %}
+        <form
+          action="{{ url_for('add_to_cart', product_id=product.id) }}"
+          method="post"
+          class="mb-6"
+        >
+          <div class="flex items-center mb-4">
+            <label for="quantity" class="mr-4 font-semibold">Quantity:</label>
+            <div class="flex items-center border border-gray-300 rounded-lg">
+              <button
+                type="button"
+                class="decrement-btn px-3 py-1 text-lg"
+                onclick="decrementQuantity()"
+              >
+                -
+              </button>
+              <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                value="1"
+                min="1"
+                class="w-16 py-1 text-center focus:outline-none"
+              />
+              <button
+                type="button"
+                class="increment-btn px-3 py-1 text-lg"
+                onclick="incrementQuantity()"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="bg-[#033246] hover:bg-[#287393] text-white font-bold py-3 px-6 rounded-lg w-full transition duration-300 flex items-center justify-center"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 mr-2"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              />
+            </svg>
+            Add to Cart
+          </button>
+        </form>
+        {% else %}
+        <button
+          disabled
+          class="bg-gray-300 text-gray-600 font-bold py-3 px-6 rounded-lg w-full cursor-not-allowed"
+        >
+          Out of Stock
+        </button>
+        {% endif %}
+
+        <!-- Payment Options -->
+        <div class="mt-6">
+          <h3 class="text-lg font-semibold mb-2">Payment Options</h3>
+          <div class="flex items-center space-x-4">
+            <div
+              class="flex items-center justify-center bg-blue-100 p-2 rounded"
+            >
+              <span class="font-semibold text-blue-800">Mobile Money</span>
+            </div>
+            <div
+              class="flex items-center justify-center bg-gray-100 p-2 rounded"
+            >
+              <span class="font-semibold text-gray-800">Visa</span>
+            </div>
+            <div
+              class="flex items-center justify-center bg-green-100 p-2 rounded"
+            >
+              <span class="font-semibold text-green-800">Pay on Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Information -->
+  <div class="mt-8 bg-white rounded-xl shadow-md overflow-hidden">
+    <div class="p-6">
+      <h2 class="text-2xl font-bold text-[#033246] mb-4">
+        Additional Information
+      </h2>
+
+      <div class="border-t border-gray-200 pt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-lg font-semibold mb-2">Specifications</h3>
+            <ul class="list-disc list-inside space-y-1 text-gray-700">
+              <li>Compatible with multiple vehicle models</li>
+              <li>Manufactured to OEM specifications</li>
+              <li>Warranty: 6 months</li>
+              <li>Material: High-grade components</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-2">Shipping Information</h3>
+            <ul class="list-disc list-inside space-y-1 text-gray-700">
+              <li>Same-day delivery in Accra</li>
+              <li>Next-day delivery to most parts of Ghana</li>
+              <li>Free shipping on orders over GH₵ 300</li>
+              <li>Standard shipping: GH₵ 20</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <div class="mt-8">
+    <h2 class="text-2xl font-bold text-[#033246] mb-4">You May Also Like</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for i in range(1, 5) %} {% set product_id = (product.id % 5) + i %} {%
+      if product_id != product.id and product_id in products %}
+      <div
+        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300"
+      >
+        <div class="h-48 overflow-hidden">
+          <img
+            src="{{ url_for('static', filename='images/' + products[product_id].image) }}"
+            alt="{{ products[product_id].name }}"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="p-4">
+          <h3 class="text-lg font-bold text-[#033246] mb-2">
+            {{ products[product_id].name }}
+          </h3>
+          <div class="flex justify-between items-center">
+            <span class="text-xl font-bold text-[#C23845]"
+              >{{ products[product_id].price|currency }}</span
+            >
+          </div>
+          <a
+            href="{{ url_for('product_detail', product_id=products[product_id].id) }}"
+            class="block text-center mt-4 bg-[#033246] text-white py-2 rounded-lg hover:bg-[#287393] transition duration-300"
+          >
+            View Details
+          </a>
+        </div>
+      </div>
+      {% endif %} {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  function incrementQuantity() {
+    const quantityInput = document.getElementById("quantity");
+    quantityInput.value = parseInt(quantityInput.value) + 1;
+  }
+
+  function decrementQuantity() {
+    const quantityInput = document.getElementById("quantity");
+    if (parseInt(quantityInput.value) > 1) {
+      quantityInput.value = parseInt(quantityInput.value) - 1;
+    }
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,508 @@
+{% extends 'base.html' %} {% block title %}Checkout - Nora's Car Parts{%
+endblock %} {% block content %}
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold text-[#033246] mb-6">Checkout</h1>
+
+  <!-- Checkout Process -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Checkout Form -->
+    <div class="lg:col-span-2">
+      <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 mb-6">
+        <h2 class="text-xl font-bold text-[#033246] mb-4">
+          Shipping Information
+        </h2>
+
+        <form
+          action="{{ url_for('process_payment') }}"
+          method="post"
+          id="checkout-form"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label for="first_name" class="block text-gray-700 mb-2"
+                >First Name *</label
+              >
+              <input
+                type="text"
+                id="first_name"
+                name="first_name"
+                required
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+              />
+            </div>
+            <div>
+              <label for="last_name" class="block text-gray-700 mb-2"
+                >Last Name *</label
+              >
+              <input
+                type="text"
+                id="last_name"
+                name="last_name"
+                required
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+              />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="email" class="block text-gray-700 mb-2"
+              >Email Address *</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="phone" class="block text-gray-700 mb-2"
+              >Phone Number *</label
+            >
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+233"
+              required
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+            />
+            <p class="text-sm text-gray-500 mt-1">
+              We'll use this for delivery coordination and Mobile Money payments
+            </p>
+          </div>
+
+          <div class="mb-4">
+            <label for="address" class="block text-gray-700 mb-2"
+              >Street Address *</label
+            >
+            <input
+              type="text"
+              id="address"
+              name="address"
+              required
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div>
+              <label for="city" class="block text-gray-700 mb-2"
+                >City/Town *</label
+              >
+              <input
+                type="text"
+                id="city"
+                name="city"
+                required
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+              />
+            </div>
+            <div>
+              <label for="region" class="block text-gray-700 mb-2"
+                >Region *</label
+              >
+              <select
+                id="region"
+                name="region"
+                required
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+              >
+                <option value="">Select Region</option>
+                <option value="Greater Accra">Greater Accra</option>
+                <option value="Ashanti">Ashanti</option>
+                <option value="Western">Western</option>
+                <option value="Eastern">Eastern</option>
+                <option value="Central">Central</option>
+                <option value="Volta">Volta</option>
+                <option value="Northern">Northern</option>
+                <option value="Upper East">Upper East</option>
+                <option value="Upper West">Upper West</option>
+                <option value="Bono">Bono</option>
+                <option value="Bono East">Bono East</option>
+                <option value="Ahafo">Ahafo</option>
+                <option value="Western North">Western North</option>
+                <option value="Savannah">Savannah</option>
+                <option value="North East">North East</option>
+                <option value="Oti">Oti</option>
+              </select>
+            </div>
+            <div>
+              <label for="postal_code" class="block text-gray-700 mb-2"
+                >Postal Code</label
+              >
+              <input
+                type="text"
+                id="postal_code"
+                name="postal_code"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+              />
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label for="delivery_instructions" class="block text-gray-700 mb-2"
+              >Delivery Instructions (Optional)</label
+            >
+            <textarea
+              id="delivery_instructions"
+              name="delivery_instructions"
+              rows="3"
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+              placeholder="Additional details to help us deliver your order"
+            ></textarea>
+          </div>
+
+          <h2 class="text-xl font-bold text-[#033246] mb-4">Payment Method</h2>
+
+          <div class="mb-6">
+            <div class="space-y-4">
+              <!-- Mobile Money Option -->
+              <div
+                class="border border-gray-300 rounded-lg p-4 hover:border-[#287393] transition-colors"
+              >
+                <label class="flex items-start cursor-pointer">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    value="mobile_money"
+                    checked
+                    class="mt-1"
+                  />
+                  <div class="ml-3">
+                    <span class="block font-bold text-[#033246]"
+                      >Mobile Money</span
+                    >
+                    <span class="block text-sm text-gray-600"
+                      >Pay using MTN Mobile Money, Vodafone Cash, or AirtelTigo
+                      Money</span
+                    >
+                  </div>
+                  <div class="ml-auto flex space-x-2">
+                    <span
+                      class="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded"
+                      >MTN</span
+                    >
+                    <span
+                      class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded"
+                      >Vodafone</span
+                    >
+                    <span
+                      class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded"
+                      >AirtelTigo</span
+                    >
+                  </div>
+                </label>
+
+                <div class="mt-4 pl-7" id="mobile-money-details">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        for="momo_provider"
+                        class="block text-gray-700 mb-2"
+                        >Mobile Money Provider *</label
+                      >
+                      <select
+                        id="momo_provider"
+                        name="momo_provider"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+                      >
+                        <option value="mtn">MTN Mobile Money</option>
+                        <option value="vodafone">Vodafone Cash</option>
+                        <option value="airteltigo">AirtelTigo Money</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="momo_number" class="block text-gray-700 mb-2"
+                        >Mobile Money Number *</label
+                      >
+                      <input
+                        type="tel"
+                        id="momo_number"
+                        name="momo_number"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+                      />
+                    </div>
+                  </div>
+                  <p class="text-sm text-gray-500 mt-2">
+                    You will receive a prompt on your phone to complete the
+                    payment
+                  </p>
+                </div>
+              </div>
+
+              <!-- Credit/Debit Card Option -->
+              <div
+                class="border border-gray-300 rounded-lg p-4 hover:border-[#287393] transition-colors"
+              >
+                <label class="flex items-start cursor-pointer">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    value="card"
+                    class="mt-1"
+                  />
+                  <div class="ml-3">
+                    <span class="block font-bold text-[#033246]"
+                      >Credit/Debit Card</span
+                    >
+                    <span class="block text-sm text-gray-600"
+                      >Pay with Visa, Mastercard or other cards</span
+                    >
+                  </div>
+                  <div class="ml-auto flex space-x-2">
+                    <span
+                      class="bg-blue-700 text-white text-xs font-bold px-2 py-1 rounded"
+                      >Visa</span
+                    >
+                    <span
+                      class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded"
+                      >Mastercard</span
+                    >
+                  </div>
+                </label>
+
+                <div class="mt-4 pl-7 hidden" id="card-payment-details">
+                  <div class="mb-4">
+                    <label for="card_number" class="block text-gray-700 mb-2"
+                      >Card Number *</label
+                    >
+                    <input
+                      type="text"
+                      id="card_number"
+                      name="card_number"
+                      placeholder="XXXX XXXX XXXX XXXX"
+                      class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                      <label for="expiry_date" class="block text-gray-700 mb-2"
+                        >Expiry Date *</label
+                      >
+                      <input
+                        type="text"
+                        id="expiry_date"
+                        name="expiry_date"
+                        placeholder="MM / YY"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+                      />
+                    </div>
+                    <div>
+                      <label for="cvv" class="block text-gray-700 mb-2"
+                        >CVV *</label
+                      >
+                      <input
+                        type="text"
+                        id="cvv"
+                        name="cvv"
+                        placeholder="XXX"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label for="card_name" class="block text-gray-700 mb-2"
+                      >Name on Card *</label
+                    >
+                    <input
+                      type="text"
+                      id="card_name"
+                      name="card_name"
+                      class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#287393]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pay on Delivery Option -->
+              <div
+                class="border border-gray-300 rounded-lg p-4 hover:border-[#287393] transition-colors"
+              >
+                <label class="flex items-start cursor-pointer">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    value="pay_on_delivery"
+                    class="mt-1"
+                  />
+                  <div class="ml-3">
+                    <span class="block font-bold text-[#033246]"
+                      >Pay on Delivery</span
+                    >
+                    <span class="block text-sm text-gray-600"
+                      >Pay with cash or Mobile Money when your order is
+                      delivered</span
+                    >
+                  </div>
+                </label>
+
+                <div class="mt-2 pl-7 hidden" id="pay-on-delivery-details">
+                  <p class="text-sm text-gray-500">
+                    Please have the exact amount ready for the delivery person.
+                    You can also pay with Mobile Money upon delivery.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200 pt-4 mt-6">
+            <div class="flex items-start mb-4">
+              <input
+                type="checkbox"
+                id="terms"
+                name="terms"
+                required
+                class="mt-1"
+              />
+              <label for="terms" class="ml-3 text-sm text-gray-600">
+                I agree to the
+                <a href="#" class="text-[#287393] hover:underline"
+                  >Terms and Conditions</a
+                >
+                and
+                <a href="#" class="text-[#287393] hover:underline"
+                  >Privacy Policy</a
+                >
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="lg:col-span-1">
+      <div
+        class="bg-white rounded-xl shadow-md overflow-hidden p-6 sticky top-20"
+      >
+        <h2 class="text-xl font-bold text-[#033246] mb-4">Order Summary</h2>
+
+        <div class="space-y-4 mb-6">
+          {% for product_id, item in cart_items.items() %}
+          <div class="flex items-center space-x-4">
+            <div
+              class="flex-shrink-0 w-16 h-16 bg-gray-100 rounded-md overflow-hidden"
+            >
+              <img
+                src="{{ url_for('static', filename='images/' + item.product.image) }}"
+                alt="{{ item.product.name }}"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="flex-grow">
+              <h3 class="text-sm font-medium text-gray-900">
+                {{ item.product.name }}
+              </h3>
+              <p class="text-sm text-gray-600">Qty: {{ item.quantity }}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-medium text-gray-900">
+                {{ item.subtotal|currency }}
+              </p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="border-t border-gray-200 pt-4 space-y-2">
+          <div class="flex justify-between">
+            <span class="text-gray-600">Subtotal</span>
+            <span class="font-medium">{{ total|currency }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Shipping</span>
+            <span class="font-medium">GH₵ 20.00</span>
+          </div>
+          {% if total >= 300 %}
+          <div class="flex justify-between text-green-600">
+            <span>Free Shipping Discount</span>
+            <span>-GH₵ 20.00</span>
+          </div>
+          {% endif %}
+          <div
+            class="flex justify-between border-t border-gray-200 pt-2 font-bold text-lg"
+          >
+            <span>Total</span>
+            <span class="text-[#C23845]">
+              {% if total >= 300 %} {{ total|currency }} {% else %} {{ (total +
+              20)|currency }} {% endif %}
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          form="checkout-form"
+          class="mt-6 bg-[#C23845] hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-lg w-full transition duration-300 flex items-center justify-center"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 mr-2"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+            />
+          </svg>
+          Complete Order
+        </button>
+
+        <div class="mt-4 text-center">
+          <p class="text-sm text-gray-600">
+            Your order is secure with our payment processing
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  // Toggle payment method details
+  document.addEventListener("DOMContentLoaded", function () {
+    const paymentMethods = document.querySelectorAll(
+      'input[name="payment_method"]'
+    );
+    const momoDetails = document.getElementById("mobile-money-details");
+    const cardDetails = document.getElementById("card-payment-details");
+    const podDetails = document.getElementById("pay-on-delivery-details");
+
+    function showSelectedPaymentDetails() {
+      const selectedMethod = document.querySelector(
+        'input[name="payment_method"]:checked'
+      ).value;
+
+      momoDetails.classList.add("hidden");
+      cardDetails.classList.add("hidden");
+      podDetails.classList.add("hidden");
+
+      if (selectedMethod === "mobile_money") {
+        momoDetails.classList.remove("hidden");
+      } else if (selectedMethod === "card") {
+        cardDetails.classList.remove("hidden");
+      } else if (selectedMethod === "pay_on_delivery") {
+        podDetails.classList.remove("hidden");
+      }
+    }
+
+    // Show initial selected payment method details
+    showSelectedPaymentDetails();
+
+    // Add event listeners to payment method radios
+    paymentMethods.forEach(function (method) {
+      method.addEventListener("change", showSelectedPaymentDetails);
+    });
+  });
+</script>
+{% endblock %}
