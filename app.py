@@ -47,6 +47,12 @@ admin_users = {
     }
 }
 
+def get_client_ip():
+    """Get the client's IP address."""
+    if request.headers.get('X-Forwarded-For'):
+        return request.headers.get('X-Forwarded-For').split(',')[0].strip()
+    return request.remote_addr
+
 
 @app.route('/products')
 def all_products():
@@ -421,9 +427,28 @@ def admin_login():
         if email in admin_users and admin_users[email]["password"] == password:
             session["admin"] = True
             session["admin_name"] = admin_users[email]["name"]
+            session["admin_email"] = email
+            # Log the admin login
+            db.log_activity(
+                user_email=email,
+                activity_type="LOGIN",
+                description=f"Admin '{admin_users[email]['name']}' logged in",
+                entity_type="ADMIN",
+                ip_address=get_client_ip(),
+                user_role="ADMIN"
+            )
             flash("Login successful!", "success")
             return redirect(url_for("admin_dashboard"))
         else:
+            # Log failed login attempt
+            db.log_activity(
+                user_email=email or "unknown",
+                activity_type="LOGIN_FAILED",
+                description="Failed admin login attempt",
+                entity_type="ADMIN",
+                ip_address=get_client_ip(),
+                user_role="ADMIN"
+            )
             flash("Invalid credentials", "error")
     
     return render_template("admin/login.html", categories=db.get_category_names())
@@ -442,8 +467,20 @@ def admin_required(f):
 
 @app.route("/admin/logout")
 def admin_logout():
+    admin_email = session.get("admin_email", "unknown")
+    admin_name = session.get("admin_name", "Unknown Admin")
+    # Log the admin logout
+    db.log_activity(
+        user_email=admin_email,
+        activity_type="LOGOUT",
+        description=f"Admin '{admin_name}' logged out",
+        entity_type="ADMIN",
+        ip_address=get_client_ip(),
+        user_role="ADMIN"
+    )
     session.pop("admin", None)
     session.pop("admin_name", None)
+    session.pop("admin_email", None)
     flash("You have been logged out", "success")
     return redirect(url_for("admin_login"))
 
@@ -491,7 +528,7 @@ def admin_add_product():
         vehicle_compatibility = request.form.getlist("vehicle_compatibility")
         
         if name and price >= 0 and category:
-            db.add_product(
+            product = db.add_product(
                 name=name,
                 price=price,
                 description=description,
@@ -500,6 +537,17 @@ def admin_add_product():
                 quantity=quantity,
                 brand=brand,
                 vehicle_compatibility=vehicle_compatibility
+            )
+            # Log the product creation
+            admin_email = session.get("admin_email", "unknown")
+            db.log_activity(
+                user_email=admin_email,
+                activity_type="CREATE",
+                description=f"Created product '{name}' with price ${price}",
+                entity_type="PRODUCT",
+                entity_id=product.id if hasattr(product, 'id') else None,
+                ip_address=get_client_ip(),
+                user_role="ADMIN"
             )
             flash("Product added successfully!", "success")
         else:
@@ -550,6 +598,17 @@ def admin_edit_product(product_id):
                 brand=brand,
                 vehicle_compatibility=vehicle_compatibility
             )
+            # Log the product update
+            admin_email = session.get("admin_email", "unknown")
+            db.log_activity(
+                user_email=admin_email,
+                activity_type="UPDATE",
+                description=f"Updated product '{name}' (ID: {product_id}) - Price: ${price}, Quantity: {quantity}",
+                entity_type="PRODUCT",
+                entity_id=product_id,
+                ip_address=get_client_ip(),
+                user_role="ADMIN"
+            )
             flash("Product updated successfully!", "success")
         else:
             flash("Please fill in all required fields", "error")
@@ -567,7 +626,21 @@ def admin_edit_product(product_id):
 @app.route("/admin/products/delete/<int:product_id>")
 @admin_required
 def admin_delete_product(product_id):
+    # Get product name before deleting for logging
+    product_name = db.products.get(product_id).name if product_id in db.products else f"Product ID {product_id}"
+    
     if db.delete_product(product_id):
+        # Log the product deletion
+        admin_email = session.get("admin_email", "unknown")
+        db.log_activity(
+            user_email=admin_email,
+            activity_type="DELETE",
+            description=f"Deleted product '{product_name}' (ID: {product_id})",
+            entity_type="PRODUCT",
+            entity_id=product_id,
+            ip_address=get_client_ip(),
+            user_role="ADMIN"
+        )
         flash("Product deleted successfully!", "success")
     else:
         flash("Product not found", "error")
@@ -595,7 +668,18 @@ def admin_add_category():
             # Check if category name already exists
             existing_names = [cat.name.lower() for cat in db.categories.values()]
             if name.lower() not in existing_names:
-                db.add_category(name, description, image)
+                category = db.add_category(name, description, image)
+                # Log the category creation
+                admin_email = session.get("admin_email", "unknown")
+                db.log_activity(
+                    user_email=admin_email,
+                    activity_type="CREATE",
+                    description=f"Created category '{name}'",
+                    entity_type="CATEGORY",
+                    entity_id=category.id if hasattr(category, 'id') else None,
+                    ip_address=get_client_ip(),
+                    user_role="ADMIN"
+                )
                 flash("Category added successfully!", "success")
             else:
                 flash("Category name already exists", "error")
@@ -624,6 +708,17 @@ def admin_edit_category(category_id):
             existing_names = [cat.name.lower() for cat in db.categories.values() if cat.id != category_id]
             if name.lower() not in existing_names:
                 db.update_category(category_id, name, description, image)
+                # Log the category update
+                admin_email = session.get("admin_email", "unknown")
+                db.log_activity(
+                    user_email=admin_email,
+                    activity_type="UPDATE",
+                    description=f"Updated category '{name}' (ID: {category_id})",
+                    entity_type="CATEGORY",
+                    entity_id=category_id,
+                    ip_address=get_client_ip(),
+                    user_role="ADMIN"
+                )
                 flash("Category updated successfully!", "success")
             else:
                 flash("Category name already exists", "error")
@@ -638,7 +733,21 @@ def admin_edit_category(category_id):
 @app.route("/admin/categories/delete/<int:category_id>")
 @admin_required
 def admin_delete_category(category_id):
+    # Get category name before deleting for logging
+    category_name = db.categories.get(category_id).name if category_id in db.categories else f"Category ID {category_id}"
+    
     if db.delete_category(category_id):
+        # Log the category deletion
+        admin_email = session.get("admin_email", "unknown")
+        db.log_activity(
+            user_email=admin_email,
+            activity_type="DELETE",
+            description=f"Deleted category '{category_name}' (ID: {category_id})",
+            entity_type="CATEGORY",
+            entity_id=category_id,
+            ip_address=get_client_ip(),
+            user_role="ADMIN"
+        )
         flash("Category deleted successfully!", "success")
     else:
         flash("Category not found", "error")
@@ -796,6 +905,32 @@ def admin_bulk_update_inventory():
     return redirect(url_for("admin_inventory"))
 
 
+@app.route("/admin/activity-logs")
+@admin_required
+def admin_activity_logs():
+    """Display recent activity logs for admin users."""
+    page = request.args.get('page', 1, type=int)
+    items_per_page = 50
+    offset = (page - 1) * items_per_page
+    
+    # Get activity logs
+    logs = db.get_activity_logs(limit=items_per_page, offset=offset)
+    total_count = db.get_activity_logs_count()
+    total_pages = (total_count + items_per_page - 1) // items_per_page
+    
+    return render_template(
+        "admin/activity_logs.html",
+        logs=logs,
+        page=page,
+        total_pages=total_pages,
+        total_count=total_count,
+        categories=db.get_category_names()
+    )
+
+
+
+
+# User Authentication Routes
 
 
 
@@ -811,12 +946,30 @@ def user_login():
             # For demo purposes, accept any email/password combination
             session["user_logged_in"] = True
             session["user_email"] = email
+            # Log the user login
+            db.log_activity(
+                user_email=email,
+                activity_type="LOGIN",
+                description=f"User logged in",
+                entity_type="USER",
+                ip_address=get_client_ip(),
+                user_role="USER"
+            )
             flash("Login successful!", "success")
             return redirect(url_for("index"))
         else:
+            # Log failed login attempt
+            db.log_activity(
+                user_email=email or "unknown",
+                activity_type="LOGIN_FAILED",
+                description="Failed user login attempt",
+                entity_type="USER",
+                ip_address=get_client_ip(),
+                user_role="USER"
+            )
             flash("Please enter both email and password", "error")
     
-    return render_template("login.html", categories=categories)
+    return render_template("login.html", categories=db.get_category_names())
 
 @app.route("/register", methods=["GET", "POST"])
 def user_register():
@@ -832,15 +985,34 @@ def user_register():
             session["user_logged_in"] = True
             session["user_email"] = email
             session["user_name"] = f"{first_name} {last_name}"
+            # Log the user registration
+            db.log_activity(
+                user_email=email,
+                activity_type="REGISTER",
+                description=f"User registered: {first_name} {last_name}",
+                entity_type="USER",
+                ip_address=get_client_ip(),
+                user_role="USER"
+            )
             flash("Registration successful!", "success")
             return redirect(url_for("index"))
         else:
             flash("Please fill in all required fields", "error")
     
-    return render_template("register.html", categories=categories)
+    return render_template("register.html", categories=db.get_category_names())
 
 @app.route("/logout")
 def user_logout():
+    user_email = session.get("user_email", "unknown")
+    # Log the user logout
+    db.log_activity(
+        user_email=user_email,
+        activity_type="LOGOUT",
+        description="User logged out",
+        entity_type="USER",
+        ip_address=get_client_ip(),
+        user_role="USER"
+    )
     session.pop("user_logged_in", None)
     session.pop("user_email", None)
     session.pop("user_name", None)

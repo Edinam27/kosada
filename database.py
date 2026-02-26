@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from models.category import Category
 from models.product import Product
 from models.car_model import CarModel
+from models.activity_log import ActivityLog
 
 load_dotenv()
 
@@ -88,6 +89,21 @@ class DatabaseManager:
                         vehicle_compatibility JSONB,
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    )
+                """)
+
+                # Create Activity Logs Table
+                cur.execute("""
+                    CREATE TABLE IF NOT EXISTS activity_logs (
+                        id SERIAL PRIMARY KEY,
+                        user_email VARCHAR(255),
+                        activity_type VARCHAR(50) NOT NULL,
+                        description TEXT,
+                        entity_type VARCHAR(50),
+                        entity_id INTEGER,
+                        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        ip_address VARCHAR(45),
+                        user_role VARCHAR(50)
                     )
                 """)
                 conn.commit()
@@ -429,6 +445,117 @@ class DatabaseManager:
                 cur.execute("DELETE FROM car_models WHERE id = %s", (model_id,))
                 conn.commit()
                 return cur.rowcount > 0
+
+    # --- Activity Logging ---
+    def log_activity(self, user_email, activity_type, description, entity_type=None, entity_id=None, ip_address=None, user_role=None):
+        """
+        Log a user or admin activity to the database.
+        
+        Args:
+            user_email (str): Email of the user performing the action
+            activity_type (str): Type of activity (CREATE, UPDATE, DELETE, LOGIN, PURCHASE, etc.)
+            description (str): Description of what was done
+            entity_type (str): Type of entity affected (PRODUCT, CATEGORY, ORDER, USER, etc.)
+            entity_id (int): ID of the affected entity
+            ip_address (str): IP address of the user
+            user_role (str): Role of the user (ADMIN, USER, GUEST, etc.)
+        """
+        with self.get_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO activity_logs 
+                    (user_email, activity_type, description, entity_type, entity_id, timestamp, ip_address, user_role) 
+                    VALUES (%s, %s, %s, %s, %s, CURRENT_TIMESTAMP, %s, %s)
+                    RETURNING *
+                    """,
+                    (user_email, activity_type, description, entity_type, entity_id, ip_address, user_role)
+                )
+                row = cur.fetchone()
+                conn.commit()
+                if row:
+                    return ActivityLog.from_dict(row)
+                return None
+
+    def get_activity_logs(self, limit=100, offset=0, user_email=None, activity_type=None):
+        """
+        Get activity logs with optional filtering.
+        
+        Args:
+            limit (int): Maximum number of records to return
+            offset (int): Number of records to skip
+            user_email (str): Filter by user email
+            activity_type (str): Filter by activity type
+            
+        Returns:
+            List of ActivityLog objects
+        """
+        with self.get_connection() as conn:
+            with conn.cursor() as cur:
+                query = "SELECT * FROM activity_logs WHERE 1=1"
+                params = []
+                
+                if user_email:
+                    query += " AND user_email = %s"
+                    params.append(user_email)
+                
+                if activity_type:
+                    query += " AND activity_type = %s"
+                    params.append(activity_type)
+                
+                query += " ORDER BY timestamp DESC LIMIT %s OFFSET %s"
+                params.extend([limit, offset])
+                
+                cur.execute(query, params)
+                rows = cur.fetchall()
+                return [ActivityLog.from_dict(row) for row in rows]
+
+    def get_activity_logs_count(self, user_email=None, activity_type=None):
+        """
+        Get the total count of activity logs.
+        
+        Args:
+            user_email (str): Filter by user email
+            activity_type (str): Filter by activity type
+            
+        Returns:
+            Total count of matching logs
+        """
+        with self.get_connection() as conn:
+            with conn.cursor() as cur:
+                query = "SELECT COUNT(*) as count FROM activity_logs WHERE 1=1"
+                params = []
+                
+                if user_email:
+                    query += " AND user_email = %s"
+                    params.append(user_email)
+                
+                if activity_type:
+                    query += " AND activity_type = %s"
+                    params.append(activity_type)
+                
+                cur.execute(query, params)
+                row = cur.fetchone()
+                return row['count'] if row else 0
+
+    def get_recent_activity_logs(self, limit=50):
+        """
+        Get the most recent activity logs.
+        
+        Args:
+            limit (int): Maximum number of records to return
+            
+        Returns:
+            List of recent ActivityLog objects
+        """
+        with self.get_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM activity_logs ORDER BY timestamp DESC LIMIT %s",
+                    (limit,)
+                )
+                rows = cur.fetchall()
+                return [ActivityLog.from_dict(row) for row in rows]
 
     # Properties for backward compatibility
     @property
